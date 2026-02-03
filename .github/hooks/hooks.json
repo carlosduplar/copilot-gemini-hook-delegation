@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "postToolUse": [
+      {
+        "matcher": "plan|architect|design",
+        "type": "command", 
+        "bash": "$PROJECT_DIR/.github/hooks/pro-validation.sh",
+        "timeoutSec": 180
+      }
+    ]
+  }
+}
