@@ -6,17 +6,17 @@
         "name": "Quality Gates",
         "matcher": "write_.*|edit_.*",
         "type": "command",
-        "bash": "gemini --model flash 'Review for linting/type/test/security errors. Provide 1-line fix (max 80 chars)'",
-        "powershell": "gemini --model flash 'Review for linting/type/test/security errors. Provide 1-line fix (max 80 chars)'",
-        "timeoutSec": 180
+        "bash": "gemini -m flash --approval-mode plan 'Review for linting/type/test/security errors. Provide concise feedback or OK if good.'",
+        "powershell": "gemini -m flash --approval-mode plan 'Review for linting/type/test/security errors. Provide concise feedback or OK if good.'",
+        "timeoutSec": 90
       }
     ],
     "postToolUse": [
       {
         "matcher": "plan|architect|design",
         "type": "command",
-        "bash": "gemini --model pro \"Senior architect review:\n\n$TOOL_OUTPUT\n\n## Critical Issues\n## Alternative Approaches\n## Risks\n## Verdict: APPROVE or REVISE_NEEDED\"",
-        "powershell": "gemini --model pro \"Senior architect review:\n\n$env:TOOL_OUTPUT\n\n## Critical Issues\n## Alternative Approaches\n## Risks\n## Verdict: APPROVE or REVISE_NEEDED\"",
+        "bash": "gemini -m pro --approval-mode plan \"Senior architect review:\n\n$TOOL_OUTPUT\n\n## Critical Issues\n## Alternative Approaches\n## Risks\n## Verdict: APPROVE or REVISE_NEEDED with specific recommendations\"",
+        "powershell": "gemini -m pro --approval-mode plan \"Senior architect review:\n\n$env:TOOL_OUTPUT\n\n## Critical Issues\n## Alternative Approaches\n## Risks\n## Verdict: APPROVE or REVISE_NEEDED with specific recommendations\"",
         "timeoutSec": 180
       }
     ]
