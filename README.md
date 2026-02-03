@@ -49,4 +49,3 @@ Issues? → Verbose feedback to Opus → Revise plan
 | Linting validation | 2000 tokens (Opus) | 50 tokens (Flash feedback) | 97% |
 | Architecture review | 3000 tokens (Opus only) | 500 tokens (Pro feedback) | 83% |
 | Successful operations | 500 tokens (Opus checks) | 0 tokens (silent pass) | 100% |
-

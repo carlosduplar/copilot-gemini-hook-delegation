@@ -1,11 +1,22 @@
 {
   "version": 1,
   "hooks": {
+    "AfterTool": [
+      {
+        "name": "Quality Gates",
+        "matcher": "write_.*|edit_.*",
+        "type": "command",
+        "bash": "gemini --model flash 'Review for linting/type/test/security errors. Provide 1-line fix (max 80 chars)'",
+        "powershell": "gemini --model flash 'Review for linting/type/test/security errors. Provide 1-line fix (max 80 chars)'",
+        "timeoutSec": 180
+      }
+    ],
     "postToolUse": [
       {
         "matcher": "plan|architect|design",
-        "type": "command", 
-        "bash": "$PROJECT_DIR/.github/hooks/pro-validation.sh",
+        "type": "command",
+        "bash": "gemini --model pro \"Senior architect review:\n\n$TOOL_OUTPUT\n\n## Critical Issues\n## Alternative Approaches\n## Risks\n## Verdict: APPROVE or REVISE_NEEDED\"",
+        "powershell": "gemini --model pro \"Senior architect review:\n\n$env:TOOL_OUTPUT\n\n## Critical Issues\n## Alternative Approaches\n## Risks\n## Verdict: APPROVE or REVISE_NEEDED\"",
         "timeoutSec": 180
       }
     ]
